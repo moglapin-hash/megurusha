@@ -1,0 +1,450 @@
+<title>めぐる舎</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style>
+/* Layout: 淡い色の帯が波線でゆるやかにつながる縦長ページ。本文は左寄せ、写真は丸みのある形に */
+:root {
+  --bg: #FAFBF8;
+  --band-a: #EDF4EE;   /* 若葉 */
+  --band-b: #EAF1F6;   /* 空 */
+  --card: #FFFFFF;
+  --ink: #3B403D;
+  --sub: #68706B;
+  --rule: #DDE4DE;
+  --leaf: #6E9A7C;
+  --sky: #7B9DB8;
+  --leaf-deep: #4C7559;  /* 文字・ボタン用の濃い若葉 */
+  --sky-deep: #4D7391;   /* 小さい文字用の濃い空 */
+  --on-btn: #FFFFFF;
+  --marker: #F3EBA6;
+  --tbd: #B9763A;
+  --f-hand: "Klee One", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --f-body: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #1B1F1D; --band-a: #212A24; --band-b: #1F262C; --card: #262C29;
+  --ink: #E5E9E5; --sub: #A3ABA6; --rule: #36403A; --leaf: #9CC4A8; --sky: #A3C1D9;
+  --marker: #5E5524; --tbd: #E2AA72; --leaf-deep: #9CC4A8; --sky-deep: #A3C1D9; --on-btn: #1B1F1D; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #1B1F1D; --band-a: #212A24; --band-b: #1F262C; --card: #262C29;
+  --ink: #E5E9E5; --sub: #A3ABA6; --rule: #36403A; --leaf: #9CC4A8; --sky: #A3C1D9;
+  --marker: #5E5524; --tbd: #E2AA72; --leaf-deep: #9CC4A8; --sky-deep: #A3C1D9; --on-btn: #1B1F1D; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--f-body); font-size: 16px; line-height: 2.05; letter-spacing: .04em;
+  word-break: keep-all; overflow-wrap: break-word; line-break: strict;
+}
+p { max-width: 34em; text-wrap: pretty; }
+a { color: var(--leaf-deep); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--leaf-deep); outline-offset: 2px; border-radius: 4px; }
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.btn {
+  display: inline-block; background: var(--leaf-deep); color: var(--on-btn); text-decoration: none;
+  border-radius: 999px; padding: 5px 28px; font-weight: 500; transition: transform .2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+.inner {
+  max-width: 880px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.tbd { }
+.hl { background: linear-gradient(transparent 60%, var(--marker) 60%, var(--marker) 92%, transparent 92%); padding: 0 3px; }
+
+/* 波線の区切り */
+.wave { display: block; width: 100%; height: 36px; }
+.band-a { background: var(--band-a); }
+.band-b { background: var(--band-b); }
+
+/* header */
+.top { padding-block: 22px; }
+.top .inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.logo { font-family: var(--f-hand); font-weight: 600; font-size: 20px; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.logo svg { width: 26px; height: 26px; }
+.top nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+.top nav a { color: var(--sub); text-decoration: none; }
+.top nav a:hover { color: var(--leaf-deep); }
+
+/* hero */
+.hero { padding-block: 32px 64px; }
+.hero .inner { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+.hero-text { min-width: 0; }
+.hello-small { font-family: var(--f-hand); font-size: 17px; color: var(--leaf-deep); margin: 0 0 6px; }
+.hero .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 28px 0 0; }
+.hero-actions .more { font-size: 15px; }
+.hero h1 { font-family: var(--f-hand); font-weight: 600; font-size: clamp(28px, 4.6vw, 40px); line-height: 1.65; margin: 0 0 22px; text-wrap: balance; }
+.hero p { margin: 0 0 1em; }
+.hero .yomi { margin: -18px 0 22px; font-size: 13px; color: var(--sub); letter-spacing: .12em; }
+.photo-wrap { position: relative; justify-self: center; width: min(270px, 100%); }
+.photo-wrap::before {
+  content: ""; position: absolute; inset: -6% -8% -4% -4%;
+  background: var(--band-a); border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%;
+}
+.photo {
+  position: relative; aspect-ratio: 1; max-width: 100%;
+  border-radius: 46% 54% 50% 50% / 52% 46% 54% 48%;
+  background: var(--card); border: 4px solid var(--card);
+  display: block; width: 100%; height: auto; object-fit: cover;
+}
+.orbit {
+  position: absolute; inset: -13%; width: 126%; height: 126%; max-width: none; pointer-events: none;
+  animation: meguru 48s linear infinite;
+}
+@keyframes meguru { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit { animation: none; } }
+.photo-note {
+  position: absolute; right: -4px; bottom: 6%; background: var(--card); border-radius: 999px;
+  font-family: var(--f-hand); font-size: 14px; padding: 4px 14px; box-shadow: 0 2px 10px rgb(0 0 0 / .06);
+}
+
+/* section common */
+.sec { padding-block: 64px; }
+.sec h2 { font-family: var(--f-hand); font-weight: 600; font-size: 26px; margin: 0 0 8px; line-height: 1.5; }
+.sec .intro { color: var(--sub); margin: 0 0 32px; max-width: 36em; }
+
+/* about */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.about-grid > div { min-width: 0; }
+.about-grid p { margin: 0 0 1em; }
+.values { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.values li { background: var(--card); border-radius: 20px; padding: 18px 22px; }
+.values b { display: block; font-family: var(--f-hand); font-weight: 600; font-size: 18px; color: var(--leaf-deep); margin-bottom: 2px; }
+.values span { font-size: 15px; }
+
+/* now */
+.now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.now-item { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.kanji {
+  width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--f-hand); font-weight: 600; font-size: 28px; color: var(--leaf); background: var(--band-a);
+}
+.band-a .kanji { background: var(--card); }
+.now-item h3 { margin: 4px 0 0; font-size: 18px; font-weight: 700; }
+.now-item p { margin: 0; font-size: 15px; }
+.now-item p + p { margin-top: -2px; }
+
+/* works */
+.works { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.work { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.shot {
+  aspect-ratio: 4 / 3; max-width: 100%; border-radius: 22px; background: var(--card);
+  border: 2px dashed var(--rule); display: grid; place-items: center; color: var(--sub); font-size: 13px;
+}
+img.shot { display: block; width: 100%; height: auto; aspect-ratio: 800 / 419; object-fit: cover; border: 0; background: none; transition: opacity .2s ease; }
+a:hover > img.shot { opacity: .85; }
+.work .read { font-size: 14px; }
+.work .read a::after { content: " →"; }
+.thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.thumbs img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 14px; }
+.zoomable { cursor: zoom-in; }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(1000px, 94vw); }
+.lightbox::backdrop { background: rgb(0 0 0 / .72); }
+.lightbox img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.lightbox p { margin: 8px 0 0; color: #fff; text-align: center; font-size: 14px; }
+.work .read .note { margin-left: 12px; font-size: 12px; color: var(--sub); }
+.work .meta { font-size: 13px; color: var(--sky-deep); margin: 0; font-weight: 500; }
+.work h3 { margin: 0; font-size: 18px; line-height: 1.6; }
+.work p { margin: 0; font-size: 15px; }
+.badge { display: inline-block; margin-left: 8px; padding: 0 10px; border-radius: 999px; background: var(--marker); color: var(--ink); font-size: 12px; font-weight: 500; vertical-align: 1px; }
+/* 数が奇数のとき、最後の1件は横いっぱいに（画像左・文章右） */
+@media (min-width: 761px) {
+  .work:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 12px; align-content: start; }
+  .work:last-child:nth-child(odd) .shot { grid-row: 1 / span 6; }
+  .work:last-child:nth-child(odd) > :not(.shot) { grid-column: 2; }
+}
+
+/* flow */
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; counter-reset: step; }
+.flow li { counter-increment: step; background: var(--card); border-radius: 20px; padding: 20px 18px; min-width: 0; position: relative; }
+/* 横に並ぶときだけ、番号どうしを点線でつなぐ */
+.flow li:not(:last-child)::after {
+  content: ""; position: absolute; left: 100%; top: 34px; width: 16px; border-top: 2px dotted var(--sky);
+}
+.flow li::before {
+  content: counter(step); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--sky); color: var(--card); font-weight: 700; font-size: 14px; margin-bottom: 8px;
+}
+.flow b { display: block; font-size: 16px; margin-bottom: 4px; }
+.flow span { font-size: 14px; line-height: 1.85; display: block; }
+
+/* history + likes */
+.two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
+.two > div { min-width: 0; }
+.history { list-style: none; margin: 0; padding: 0 0 0 4px; }
+.history li { position: relative; padding: 0 0 18px 26px; border-left: 2px solid var(--rule); }
+.history li:last-child { border-left-color: transparent; }
+.history li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--leaf); }
+.history .yr { display: block; font-size: 13px; color: var(--sub); line-height: 1.6; font-variant-numeric: tabular-nums; }
+.likes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.likes span { background: var(--band-b); border-radius: 999px; padding: 4px 16px; font-size: 15px; }
+#history h2 { margin-bottom: 28px; }
+.sec h3.small { font-family: var(--f-hand); font-weight: 600; font-size: 20px; margin: 0 0 14px; }
+
+/* contact */
+.contact-box { background: var(--card); border-radius: 28px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.contact-box > div { min-width: 0; }
+.contact-box p { margin: 0 0 .6em; }
+.routes { display: grid; gap: 14px; margin-top: 20px; }
+.route { background: var(--band-a); border-radius: 20px; padding: 16px 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.route b { font-size: 15px; line-height: 1.7; }
+.route span { font-size: 13px; color: var(--sub); line-height: 1.8; }
+dl.contact { margin: 0; display: grid; grid-template-columns: 90px 1fr; gap: 10px 16px; }
+dl.contact dt { color: var(--sub); font-size: 14px; }
+dl.contact dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+
+footer { padding-block: 32px; font-size: 12px; color: var(--sub); }
+footer .inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .top nav { width: 100%; gap: 0 16px; font-size: 13px; }
+  .flow li:not(:last-child)::after { content: none; }
+  .hero .inner, .about-grid, .two, .contact-box { grid-template-columns: 1fr; gap: 32px; }
+  .photo-wrap { width: min(190px, 56%); order: -1; }
+  .now, .works { grid-template-columns: 1fr; gap: 32px; }
+  .now-item { display: grid; grid-template-columns: 56px 1fr; column-gap: 16px; }
+  .now-item .kanji { width: 56px; height: 56px; font-size: 24px; grid-row: 1 / span 3; }
+  .now-item > :not(.kanji) { grid-column: 2; }
+  .flow { grid-template-columns: 1fr 1fr; }
+  .sec { padding-block: 48px; }
+  .contact-box { padding: 24px 20px; }
+}
+@media (max-width: 420px) {
+  .flow { grid-template-columns: 1fr; }
+  dl.contact { grid-template-columns: 1fr; gap: 0; }
+  dl.contact dd { margin-bottom: 10px; }
+}
+</style>
+
+<header class="top">
+  <div class="inner">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3.5c5.6 0 9.6 4 9.4 9.3-.2 5.4-4.3 9.6-9.6 9.6-5.2 0-9.3-4.2-9.3-9.4 0-3.6 2-6.6 5-8.2" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-linecap="round"/><circle cx="10.5" cy="4.3" r="2.2" fill="var(--sky)"/></svg>
+      めぐる舎
+    </a>
+    <nav>
+      <a href="#history">わたしに<wbr>ついて</a>
+      <a href="#about">めぐる舎に<wbr>ついて</a>
+      <a href="#now">いまやっている<wbr>こと</a>
+      <a href="#works">つくった<wbr>もの</a>
+      <a href="#flow">ご相談の<wbr>流れ</a>
+      <a href="#contact">ご連絡</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="inner">
+    <div class="hero-text">
+      <p class="hello-small">はじめまして</p>
+      <h1>めぐる舎の<wbr><span class="hl" style="white-space: nowrap">黒河内 恵美</span>です。</h1>
+      <p class="yomi">くろごうち めぐみ</p>
+      <p class="tbd">人に<wbr>会って<wbr>話を<wbr>聞き、文章に<wbr>まとめる<wbr>取材の<wbr>お仕事と、その<wbr>魅力を<wbr>届ける<wbr>広報・PRの<wbr>お手伝いを<wbr>しています。</p>
+      <p class="tbd">お話を<wbr>うかがううちに、ご本人も<wbr>気づいていなかった<wbr>「いいところ」が<wbr>見えてくる<wbr>瞬間が、とても<wbr>好きです。</p>
+      <p class="tbd">あわせて、毎日の<wbr>「ちょっと<wbr>面倒だな」を<wbr>減らす<wbr>業務の<wbr>自動化も<wbr>しています。</p>
+      <p class="hero-actions"><a class="btn" href="#contact">相談して<wbr>みる</a><a class="more" href="#works">つくった<wbr>ものを<wbr>見る</a></p>
+    </div>
+    <div class="photo-wrap">
+      <svg class="orbit" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="94" fill="none" stroke="var(--leaf)" stroke-width="1" stroke-dasharray="1.5 6" stroke-linecap="round" opacity=".7"/>
+        <circle cx="100" cy="100" r="94" fill="none" stroke="var(--leaf)" stroke-width="2" stroke-dasharray="70 521" stroke-linecap="round"/>
+        <circle cx="194" cy="100" r="5" fill="var(--sky)"/>
+        <circle cx="6" cy="100" r="3" fill="var(--marker)"/>
+      </svg>
+      <img class="photo" src="photo.jpg" alt="プロフィール写真" width="720" height="720">
+      <span class="photo-note tbd">よろしく<wbr>お願いします</span>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 C 240 4, 480 4, 720 20 S 1200 36, 1440 14 L1440 36 L0 36 Z" fill="var(--band-a)"/></svg>
+<section class="sec band-a" id="history">
+  <div class="inner">
+    <h2>わたしに<wbr>ついて</h2>
+    <div class="two">
+    <div>
+      <h3 class="small">これまでの<wbr>こと</h3>
+      <ul class="history">
+        <li><span class="yr tbd">2025年</span><span class="tbd">noteで<wbr>フリーカメラマンさんや<wbr>社会人<wbr>バドミントンチームの<wbr>取材記事を<wbr>公開</span></li>
+        <li><span class="yr tbd">2026年</span><span class="tbd">バドミントン大会の<wbr>プレスリリースを<wbr>担当。野球スコアや<wbr>出欠管理など、身近な<wbr>「面倒」を<wbr>減らす<wbr>仕組みづくりも<wbr>はじめる</span></li>
+        <li><span class="yr tbd">2026年</span><span class="tbd">めぐる舎として<wbr>活動を<wbr>はじめる</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="small">すきな<wbr>もの</h3>
+      <p class="tbd">子育ての<wbr>合間に、書くことと<wbr>つくることを<wbr>楽しんでいます。</p>
+      <div class="likes">
+        <span class="tbd">野球の<wbr>応援</span>
+        <span class="tbd">バドミントン</span>
+        <span>お菓子作り</span>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true" style="background: var(--band-a)"><path d="M0 12 C 300 34, 560 30, 820 14 S 1260 0, 1440 18 L1440 36 L0 36 Z" fill="var(--band-b)"/></svg>
+<section class="sec band-b" id="about">
+  <div class="inner">
+    <h2>めぐる舎に<wbr>ついて</h2>
+    <div class="about-grid">
+      <div>
+        <p class="tbd">聞いた<wbr>話が<wbr>言葉に<wbr>なって、誰かに<wbr>届く。</p>
+        <p class="tbd">届いた<wbr>言葉が、また<wbr>新しい<wbr>つながりを<wbr>生む。</p>
+        <p class="tbd">つくった<wbr>仕組みが、別の<wbr>人の<wbr>時間を<wbr>つくる。</p>
+        <p class="tbd">そんな<wbr>ふうに、関わった<wbr>ことが<wbr>少しずつ<wbr>めぐっていけば<wbr>いいなと<wbr>思って、「めぐる舎」と<wbr>名づけました。</p>
+        <p class="tbd">「舎」には、気軽に<wbr>立ち寄れる<wbr>小さな<wbr>家のような<wbr>場所で<wbr>ありたい、という<wbr>気持ちを<wbr>こめています。</p>
+      </div>
+      <ul class="values">
+        <li><b class="tbd">まず、<wbr>ちゃんと<wbr>聞く</b><span class="tbd">答えを<wbr>急がず、その<wbr>人の<wbr>言葉が<wbr>出てくるまで<wbr>待ちます。</span></li>
+        <li><b class="tbd">その<wbr>人らしさを、そのまま<wbr>届ける</b><span class="tbd">飾りすぎず、読んだ<wbr>人に<wbr>体温が<wbr>伝わる<wbr>言葉を<wbr>選びます。</span></li>
+        <li><b class="tbd">小さく、続けられる<wbr>形に</b><span class="tbd">仕組みは、がんばらなくても<wbr>回る<wbr>ことが<wbr>いちばんです。</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true" style="background: var(--band-b)"><path d="M0 12 C 300 34, 560 30, 820 14 S 1260 0, 1440 18 L1440 36 L0 36 Z" fill="var(--bg)"/></svg>
+
+<section class="sec" id="now">
+  <div class="inner">
+    <h2>いまやっている<wbr>こと</h2>
+    <p class="intro">大きく<wbr>分けると、この<wbr>3つです。</p>
+    <div class="now">
+      <div class="now-item">
+        <div class="kanji" aria-hidden="true">聞</div>
+        <h3>取材</h3>
+        <p class="tbd">インタビューから<wbr>記事の<wbr>執筆まで<wbr>お受けしています。</p>
+        <p class="tbd">お店や<wbr>会社、活動している<wbr>方の<wbr>お話を<wbr>じっくり<wbr>うかがって、読んだ<wbr>人が<wbr>「会ってみたい」と<wbr>思える<wbr>文章に<wbr>まとめます。</p>
+      </div>
+      <div class="now-item">
+        <div class="kanji" aria-hidden="true">伝</div>
+        <h3>広報・PR</h3>
+        <p class="tbd">プレスリリースや<wbr>SNSでの<wbr>発信、Instagramの<wbr>リール台本など、伝えたい<wbr>ことを<wbr>届く<wbr>形に<wbr>整えます。</p>
+        <p class="tbd">「何を<wbr>発信すれば<wbr>いいか<wbr>わからない」ところから<wbr>一緒に<wbr>考えます。</p>
+      </div>
+      <div class="now-item">
+        <div class="kanji" aria-hidden="true">組</div>
+        <h3>業務自動化</h3>
+        <p class="tbd">Googleフォームや<wbr>スプレッドシートを<wbr>使った<wbr>集計・レポートの<wbr>自動化、スマホで<wbr>使える<wbr>Webアプリなど。</p>
+        <p class="tbd">毎回の<wbr>手作業を、ボタン<wbr>ひとつで<wbr>終わるようにします。</p>
+        <p class="tbd">AIも<wbr>活用しながら、小さく<wbr>早く<wbr>形に<wbr>します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="wave" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 280 0, 620 6, 900 22 S 1300 30, 1440 10 L1440 36 L0 36 Z" fill="var(--band-b)"/></svg>
+<section class="sec band-b" id="works">
+  <div class="inner">
+    <h2>つくった<wbr>もの</h2>
+    <p class="intro">これまでに<wbr>形に<wbr>した<wbr>ものを、いくつか<wbr>ご紹介します。画面の<wbr>画像は、押すと<wbr>大きく<wbr>見られます。</p>
+    <div class="works">
+      <article class="work">
+        <p class="meta">2025年・取材（note）</p>
+        <h3>「撮るだけじゃない<wbr>カメラマン」写真の<wbr>先に<wbr>ある<wbr>体験と<wbr>想いを<wbr>大切に</h3>
+        <p class="tbd">埼玉で<wbr>活動する<wbr>フリーカメラマンさんへの<wbr>インタビューです。撮影前の<wbr>相談から<wbr>当日の<wbr>雰囲気づくりまで、写真の<wbr>先に<wbr>ある<wbr>「体験」を<wbr>大切にする<wbr>想いを<wbr>まとめました。</p>
+        <p class="read"><a href="https://note.com/nifty_seal1820/n/na05ce88c33ce" target="_blank" rel="noopener">記事を<wbr>読む</a></p>
+      </article>
+      <article class="work">
+        <p class="meta">2026年・取材（Baseball Compass）</p>
+        <h3>ファンの<wbr>熱量を<wbr>高めて<wbr>全球場を<wbr>満員に<wbr>したい──<wbr>編集長・<wbr>田中凌平が<wbr>ベースボール・<wbr>コンパスを<wbr>立ち上げた<wbr>理由</h3>
+        <p class="tbd">野球観戦メディア<wbr>「ベースボール・<wbr>コンパス」の<wbr>編集長、<wbr>田中凌平さんへの<wbr>インタビューです。メディアを<wbr>立ち上げた<wbr>きっかけと、<wbr>全球場を<wbr>満員に<wbr>したいという<wbr>思いを<wbr>まとめました。</p>
+        <p class="read"><a href="https://baseball-compass.jp/common/tanaka-ryohei/" target="_blank" rel="noopener">記事を<wbr>読む</a></p>
+      </article>
+      <article class="work">
+        <img class="shot" src="work-pr.jpg" alt="プレスリリースの1ページ目" width="800" height="600" loading="lazy" style="aspect-ratio: 4 / 3; object-position: top;">
+        <p class="meta">2026年・広報／PR</p>
+        <h3>第13回<wbr>伊那市<wbr>ビギナーズ<wbr>バドミントン<wbr>交流大会の<wbr>プレスリリース</h3>
+        <p class="tbd">主催の<wbr>社会人<wbr>バドミントンチーム<wbr>『KALIDIA』の<wbr>広報として<wbr>作りました。</p>
+        <p class="tbd">受付開始<wbr>5日で<wbr>定員60ペアに<wbr>達したことや、初級者・中級者が<wbr>参加しやすい<wbr>大会の<wbr>仕組みを<wbr>伝えています。</p>
+      </article>
+      <article class="work">
+        <img class="shot" src="work-report.jpg" alt="できあがるミニレポートの見本" width="800" height="600" loading="lazy" style="aspect-ratio: 4 / 3;">
+        <p class="meta tbd">2026年・業務自動化</p>
+        <h3>アンケートから<wbr>ミニレポート</h3>
+        <p class="tbd">フォームに<wbr>答えて<wbr>もらうと、その<wbr>人に<wbr>向けた<wbr>小さな<wbr>レポートが<wbr>自動で<wbr>できあがる<wbr>仕組みです。</p>
+      </article>
+      <article class="work">
+        <img class="shot" src="work-baseball.jpg" alt="試合中にスコアをつける画面" width="800" height="600" loading="lazy" style="aspect-ratio: 4 / 3;">
+        <div class="thumbs"><img src="work-baseball-2.jpg" alt="選手ごとの成績の画面" width="800" height="600" loading="lazy"><img src="work-baseball-3.jpg" alt="はじめの画面" width="800" height="600" loading="lazy"></div>
+        <p class="meta tbd">2026年・Webアプリ</p>
+        <h3>野球スコアアプリ</h3>
+        <p class="tbd">試合を<wbr>見ながら、スマホで<wbr>その場で<wbr>スコアを<wbr>つけられる<wbr>アプリです。</p>
+      </article>
+      <article class="work">
+        <img class="shot" src="work-anketo.jpg" alt="日程調整の回答一覧の画面" width="800" height="600" loading="lazy" style="aspect-ratio: 4 / 3;">
+        <div class="thumbs"><img src="work-anketo-2.jpg" alt="出欠と人数をまとめる画面" width="800" height="600" loading="lazy"><img src="work-anketo-3.jpg" alt="大会の係を決める画面" width="800" height="600" loading="lazy"></div>
+        <p class="meta">2026年・Webアプリ</p>
+        <h3>出欠・日程調整アプリ</h3>
+        <p class="tbd">チームの<wbr>日程調整や<wbr>出欠、参加人数、当日の<wbr>係決めを、ひとつの<wbr>ページで<wbr>集められる<wbr>アプリです。</p>
+        <p class="tbd">アカウント<wbr>登録なしで、スマホから<wbr>すぐに<wbr>答えられます。</p>
+      </article>
+    </div>
+  </div>
+</section>
+<svg class="wave" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true" style="background: var(--band-b)"><path d="M0 16 C 360 36, 700 28, 980 12 S 1320 4, 1440 20 L1440 36 L0 36 Z" fill="var(--bg)"/></svg>
+
+<section class="sec" id="flow">
+  <div class="inner">
+    <h2>ご相談の<wbr>流れ</h2>
+    <p class="intro tbd">はじめての<wbr>方も、どうぞ<wbr>気軽に<wbr>声を<wbr>かけてください。</p>
+    <ol class="flow">
+      <li><b>ご連絡</b><span class="tbd">メールか<wbr>フォームで、ざっくりした<wbr>内容を<wbr>教えてください。</span></li>
+      <li><b>お話し</b><span>オンラインで<wbr>60分ほど、困っている<wbr>ことや<wbr>希望を<wbr>うかがいます。</span></li>
+      <li><b>ご提案</b><span class="tbd">進め方と<wbr>目安を<wbr>お伝えします。ここで<wbr>やめても<wbr>大丈夫です。</span></li>
+      <li><b>スタート</b><span class="tbd">途中でも、気に<wbr>なる<wbr>ことは<wbr>いつでも<wbr>相談してください。</span></li>
+    </ol>
+  </div>
+</section>
+
+
+<section class="sec" id="contact">
+  <div class="inner">
+    <div class="contact-box">
+      <div>
+        <h2>ご連絡は<wbr>こちらへ</h2>
+        <p>お仕事の<wbr>ご相談は<wbr>もちろん、<br>「こんなことできる？」くらいの<br>気軽な<wbr>お問い合わせも<wbr>歓迎です。</p>
+        <div class="routes">
+          <div class="route">
+            <b>取材・広報の<wbr>ご依頼</b>
+            <a class="btn" href="mailto:mk.pr.webjob@gmail.com">メールで<wbr>送る</a>
+            <span>記事の<wbr>内容や<wbr>掲載先など、自由に<wbr>書いて<wbr>ください。</span>
+          </div>
+          <div class="route">
+            <b>作業を<wbr>楽に<wbr>したい・<wbr>何から<wbr>始めるか<wbr>迷っている</b>
+            <a class="btn" href="https://forms.gle/4anwim7VWoszM2eT7" target="_blank" rel="noopener">相談フォームへ</a>
+            <span>いくつかの<wbr>質問に<wbr>答えて<wbr>いただくと、あなた向けの<wbr>小さな<wbr>レポートが<wbr>届きます。</span>
+          </div>
+        </div>
+      </div>
+      <dl class="contact">
+        <dt>メール</dt><dd><a href="mailto:mk.pr.webjob@gmail.com">mk.pr.webjob@gmail.com</a></dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner"><span>© 2026 めぐる舎</span><a href="#top">上へ<wbr>もどる</a><span>オレンジの<wbr>文字は<wbr>まだ<wbr>仮の<wbr>文章です</span></div>
+</footer>
+<dialog class="lightbox" id="lightbox" aria-label="画像を大きく表示"><img alt=""><p></p></dialog>
+<script>
+(function(){
+  var d=document.getElementById("lightbox"); if(!d||!d.showModal) return;
+  var big=d.querySelector("img"), cap=d.querySelector("p");
+  document.querySelectorAll(".works img").forEach(function(im){
+    if(im.closest("a")) return;
+    im.classList.add("zoomable"); im.tabIndex=0; im.setAttribute("role","button");
+    var open=function(){ big.src=im.src; big.alt=im.alt; cap.textContent=im.alt+"（押すと閉じます）"; d.showModal(); };
+    im.addEventListener("click",open);
+    im.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); open(); } });
+  });
+  d.addEventListener("click",function(){ d.close(); });
+})();
+</script>
+
